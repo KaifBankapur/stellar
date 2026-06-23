@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
+import {
+  ClerkProvider,
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from "@clerk/nextjs";
+
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
@@ -28,16 +37,33 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${plexMono.variable} antialiased`}
+      >
+        <ClerkProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <header>
+              <SignedOut>
+                <SignInButton />
 
-      ><ThemeProvider
-         attribute="class"
-         defaultTheme="dark"
-         enableSystem
-         disableTransitionOnChange
-         >
-         
-         {children}
-      </ThemeProvider>
+                <SignUpButton>
+                  <button className="bg-purple-700 text-white rounded-full px-4 py-2">
+                    Sign Up
+                  </button>
+                </SignUpButton>
+              </SignedOut>
+
+              <SignedIn>
+                <UserButton />
+              </SignedIn>
+            </header>
+
+            {children}
+          </ThemeProvider>
+        </ClerkProvider>
       </body>
     </html>
   );
